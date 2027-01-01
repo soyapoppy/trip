@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>나트랑 여행 동선 지도</title>
+<meta property="og:title" content="나트랑 여행 동선 지도"><meta property="og:type" content="website"><meta property="og:description" content="날짜를 누르면 그날 가는 곳과 길이 나와요">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1c24);--ink:light-dark(#13242e,#f1f6f4);--sub:light-dark(#3f525b,#b9c9cf);--sea:light-dark(#bfe3ee,#17394a);--on:light-dark(#13242e,#f1f6f4);--off:light-dark(#fff,#0d1c24);--ask:light-dark(#ffe9a8,#5a4300)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.4 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+body.open{overflow:hidden}
+#app{max-width:520px;margin:auto}
+nav{position:sticky;top:0;z-index:9;background:var(--sea);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:8px 10px}
+button{font:inherit;color:var(--ink);background:var(--off);border:2px solid var(--on);border-radius:10px;cursor:pointer;padding:0;touch-action:manipulation}
+nav button{height:48px;font-size:21px;font-weight:800;line-height:1.1}nav small{font-size:15px;font-weight:600;margin-left:2px}
+button[aria-pressed=true]{background:var(--on);color:var(--off)}button:disabled{opacity:.35}
+:focus-visible{outline:4px solid #d6127e;outline-offset:1px}
+h1{font-size:29px;line-height:1.2;margin:18px 16px 4px}
+.drive{margin:0 16px 14px;color:var(--sub)}.drive b{color:var(--ink)}
+.ask{background:var(--ask);margin:0 0 16px;padding:14px 16px}.ask b{display:block;font-size:24px}.ask p{margin:2px 0 12px}
+.pick,.views{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.pick button{min-height:60px;font-size:21px;font-weight:800}
+.ask p.note{margin:12px 0 0;font-weight:700}
+.views{margin:0 16px 10px}.views button{min-height:54px;font-weight:700;font-size:19px}
+h2{font-size:21px;margin:26px 16px 6px}
+#hold{height:min(58vh,440px)}
+#mapbox{position:relative;height:100%;background:#a5d5ea;overflow:hidden;color:#13242e}
+#map{position:absolute;inset:0;font:inherit}
+#mapbox:not(.open) #map *{touch-action:pan-y!important}#mapbox.open #map *{touch-action:none!important}
+.pins{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;min-width:36px;height:36px;padding:0 6px;border-radius:18px;background:#13242e;color:#fff;border:2px solid #fff;font-size:19px;font-weight:800;line-height:1;pointer-events:auto;box-shadow:0 1px 4px #0007}
+.pin::after{content:"";position:absolute;inset:-7px}.pin.stay{background:#00695c;border-radius:9px;display:flex;align-items:center;gap:2px}.pin.on{background:#d6127e;z-index:3}
+.name{position:absolute;left:0;top:0;white-space:nowrap;font-size:16px;line-height:24px;font-weight:800;color:#13242e;background:#fffffff2;border-radius:5px;padding:0 5px;box-shadow:0 1px 3px #0005}
+#wait{position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;background:#d9eef6;font-weight:700;padding:20px}
+#copy{position:absolute;left:0;bottom:0;z-index:2;background:#ffffffd0;font-size:13px;line-height:1.3;padding:2px 6px}#copy a{color:#13242e}
+#big{display:block;width:calc(100% - 32px);margin:10px 16px 0;min-height:62px;background:#13242e;color:#fff;border-color:#13242e;font-size:22px;font-weight:800}
+:root[data-theme=dark] #big{border-color:#fff}
+.full{display:none}
+#mapbox.open{position:fixed;inset:0;height:100%;z-index:50;display:flex;flex-direction:column;background:#fff}
+#mapbox.open #map{position:relative;inset:auto;flex:1}
+#mapbox.open .full{display:flex;gap:8px;padding:8px;background:#bfe3ee}
+#mapbox.open .full button{background:#fff;color:#13242e;border-color:#13242e;min-height:56px;flex:1;font-weight:800;font-size:20px}
+#mapbox.open .full button.x{background:#13242e;color:#fff}#mapbox.open #zin,#mapbox.open #zout{font-size:32px;flex:.7}
+#mapbox.open #copy{bottom:auto;top:72px}
+#card{align-items:stretch}#card div{flex:2.6;align-self:center;text-align:center;line-height:1.25;color:#13242e}
+#card strong{display:block;font-size:22px}#card a{display:block;background:#027a3c;color:#fff;border-radius:10px;padding:10px 6px;margin-top:6px;font-weight:800;text-decoration:none;font-size:19px}
+#mapbox.open #tocard{display:block;width:100%;min-height:44px;border:0;background:#ffffffa0;padding:4px 6px}#tocard strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}#tocard:active{background:#fff}
+.s{scroll-margin-top:8px}.hit{animation:hit 2.6s}@keyframes hit{0%,70%{box-shadow:0 0 0 6px #d6127e}100%{box-shadow:0 0 0 6px #d6127e00}}
+ol{list-style:none;margin:0;padding:0 16px}
+.s{border:2px solid var(--on);border-radius:14px;padding:12px 14px}
+.s .h{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800}
+.s .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--on);color:var(--off);display:grid;place-items:center;font-size:19px}
+.s strong{display:block;font-size:25px;line-height:1.25;margin-top:6px}
+.s.stay{border-color:#00695c;background:light-dark(#e2f4ef,#0f3a35)}.s.stay .n{background:#00695c;color:#fff;border-radius:9px}
+.tag{margin-left:auto;display:flex;align-items:center;gap:5px;background:#00695c;color:#fff;border-radius:8px;padding:3px 10px;font-size:18px}.tag svg,.pin svg{width:20px;height:20px}
+.meal{display:block;margin:6px 0;padding:8px 12px;border-radius:8px;background:var(--ask);color:var(--ink)}
+.buy{margin-top:14px;border-top:2px dashed #00695c;padding-top:10px}.buy div{display:flex;align-items:center;gap:10px;margin-top:8px}.buy p{margin:0;flex:1;font-size:18px;color:var(--sub)}.buy strong{font-size:21px;margin:0;color:var(--ink)}.buy a{flex:none;background:#027a3c;color:#fff;border-radius:10px;padding:12px 14px;font-weight:800;font-size:19px;text-decoration:none}
+.s span.d{display:block;color:var(--sub)}
+.act{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+.act button,.act a{min-height:54px;font-weight:800;border-radius:10px;font-size:20px}
+.act a{background:#027a3c;color:#fff;text-decoration:none;display:grid;place-items:center}
+.g{margin:0 0 0 28px;padding:12px 0 12px 22px;border-left:8px solid var(--c);font-weight:700}
+footer{padding:22px 16px 40px;color:var(--sub);font-size:17px}footer a{color:inherit}
+.pic{position:relative;margin:0 0 14px}.pic img{display:block;width:100%}
+.pic span{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#13242e;color:#fff;border:2px solid #fff;display:grid;place-items:center;font-size:17px;font-weight:800}
+[hidden]{display:none!important}
+html{scroll-padding-top:118px}
+.vn{display:block;margin-top:6px;font-size:18px;font-weight:700;word-break:normal;overflow-wrap:anywhere}
+.no{display:block;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--ask);font-weight:700;font-size:19px}
+.blank{background:var(--ask);margin:0 16px 14px;padding:12px 14px;border-radius:12px;font-weight:700}
+.rain{margin:18px 16px 0;padding:12px 14px;border-radius:14px;background:var(--sea)}.rain b{display:block;font-size:22px}
+.rain a{display:grid;place-items:center;min-height:50px;margin-top:10px;border-radius:10px;background:#027a3c;color:#fff;text-decoration:none;font-weight:800}
+.act a+a,.act a.dir{background:#1769d2}
+#card .two{display:flex;gap:6px}#card .two a{flex:1}#card .two a+a{background:#1769d2}
+</style></head><body><div id="app"><nav id="nav" aria-label="날짜"></nav>
+<div id="top"></div>
+<div id="views" class="views"></div>
+<div id="hold"><div id="mapbox">
+ <div class="full"><button type="button" class="x" id="close">닫기</button><button type="button" id="all">전체 길</button><button type="button" id="zout" aria-label="작게">－</button><button type="button" id="zin" aria-label="크게">＋</button></div>
+ <div id="map"><div id="wait">지도를 불러오고 있어요</div></div>
+ <div id="copy">지도 자료 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture Maps</a></div>
+ <div class="full" id="card"><button type="button" id="prev">이전</button><div id="now"></div><button type="button" id="next">다음</button></div>
+</div></div>
+<button type="button" id="big">지도 크게 보기</button>
+<h2>가는 순서</h2><ol id="list"></ol><div id="rain"></div>
+<footer>일정은 야놀자(NOL) 여행 계획을 따랐어요. 노란 칸은 아직 안 정했거나 확인할 것이고, “다음”이라고 적힌 곳은 순서만 정하고 시각은 안 정한 곳이에요.<br>“자세히”는 구글 지도의 장소 화면, “길찾기”는 지금 있는 곳에서 가는 길을 열어요. 카드의 베트남어 이름은 기사에게 보여 주면 돼요.<br>가까운 거리의 이동 시간은 어림이에요. 요금과 여는 시간은 가기 전에 한 번 더 확인해요.<br>급할 때: 경찰 113, 구급 115</footer></div>
+<script src="days.js"></script><script src="legs.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script><script src="map.js"></script>
+<script>{
+const $=i=>document.getElementById(i),G='https://www.google.com/maps/';
+const url=k=>G+'search/?api=1&query='+encodeURIComponent(P[k][0]||P[k][3]+','+P[k][2]),dir=k=>G+'dir/?api=1&destination='+P[k][3]+','+P[k][2];
+const ext=(u,t,c='')=>`<a href="${u}" target="_blank" rel="noopener"${c&&` class="${c}"`}>${t}</a>`;
+const now0=new Date(),today=now0.getFullYear()===2027&&now0.getMonth()===0?now0.getDate():0;
+let D=DAYS.find(d=>'#d'+d.d===location.hash)||DAYS.find(d=>d.d===today)||DAYS[0],view=0,M=null,open=false,at=-1,list=[],bad=false;
+const pos=x=>x.k&&P[x.k][2]!=null?[P[x.k][2],P[x.k][3]]:null,has=x=>!!pos(x);
+const face=x=>`<span class="h"><span class="n">${x.n}</span>${x.h}${x.stay?`<span class="tag">${HOUSE}숙소</span>`:''}</span><strong>${x.t}</strong><span class="d">${x.d}</span>${x.k&&P[x.k][1]?`<span class="vn" lang="vi">${P[x.k][1]}</span>`:''}${x.no?`<span class="no">${/[요기]$/.test(x.no)?x.no:x.no+': 아직 안 정함'}</span>`:''}`;
+function draw(){
+ let no=0;D.rows.forEach(x=>{if(!x.g){x.n=++no;x.stay=LODGE.includes(x.k)}});const line=LINE(D);line.forEach(l=>{if(!l.g.w)l.g.w=LEG[l.key]||''});
+ list=D.rows.filter(has).map(x=>({n:x.n,t:x.m||x.t,at:pos(x),stay:!!x.stay,x}));at=-1;view=0;
+ $('nav').innerHTML=DAYS.map(d=>`<button type="button" id="b${d.d}" aria-pressed="${d===D}" aria-label="1월 ${d.d}일 ${d.w}요일">${d.d}<small>${d.w}</small></button>`).join('');
+ DAYS.forEach(d=>$('b'+d.d).onclick=()=>{D=d;draw();scrollTo(0,0)});
+ $('top').innerHTML=`<h1>1월 ${D.d}일 ${D.w}요일<br>${D.t}</h1><p class="drive">${D.go}</p>${D.blank?`<p class="blank">${D.blank}</p>`:''}`;
+ const map=D.d!==3&&D.d!==14&&list.length>0;
+ $('list').innerHTML=D.rows.map(x=>x.g?`<li class="g" style="--c:${x.c}">${x.w}</li>`:`<li class="s${x.stay?' stay':''}">${face(x)}${x.k||has(x)?`<div class="act">${map&&has(x)?`<button type="button" data-n="${x.n}">지도</button>`:''}${x.k?ext(url(x.k),'자세히'):''}${x.k&&has(x)?ext(dir(x.k),'길찾기','dir'):''}</div>`:''}</li>`).join('');
+ $('rain').innerHTML=D.rain?`<div class="rain"><b>비 오면</b>${D.rain}${D.rainK?ext(url(D.rainK),'해양박물관 자세히'):''}</div>`:'';
+ $('list').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>full(list.findIndex(s=>String(s.n)===b.dataset.n)));
+ $('hold').hidden=$('big').hidden=!map;
+ views(map);if(!map)return;if(M){M.map.resize();show()}else if(bad)pictures();
+}
+const parts=()=>[['전체',null],...(D.view||[])];
+function views(on=true){const p=on?parts():[];$('views').innerHTML=p.length<2?'':p.map((q,i)=>`<button type="button" aria-pressed="${i===view}">${q[0]}</button>`).join('');
+ [...$('views').children].forEach((b,i)=>b.onclick=()=>{view=i;views();if(M)M.fit(p[i][1])})}
+function show(){M.day(list,LINE(D).map(l=>({...l,dash:/걸어서|바로 옆|케이블카/.test(l.g.w)})));M.fit(parts()[view][1])}
+function now(){const s=list[at];$('now').innerHTML=s?`${s.n}번 · ${s.x.h}<button type="button" id="tocard" aria-label="${s.t} 카드 보기"><strong>${s.x.t}</strong></button>${s.x.k?`<span class="two">${ext(url(s.x.k),'자세히')}${ext(dir(s.x.k),'길찾기')}</span>`:''}`:`<strong>${D.d}일 전체 길</strong>`;if(s)$('tocard').onclick=()=>card(s.n);$('prev').disabled=at<0;$('next').disabled=at>=list.length-1}
+function card(n){shut();const c=$('list').querySelector(`[data-n="${n}"]`).closest('li');requestAnimationFrame(()=>{c.scrollIntoView();c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit')})}
+function step(i){at=i;if(i<0){M.pick(null);M.fit(null)}else M.go(list[i],FAR[list[i].x.k]);now()}
+function full(i=-1){if(!M)return;if(!open){open=true;$('mapbox').classList.add('open');document.body.classList.add('open');M.free(true);try{location.hash='map'}catch(e){}}step(i)}
+function shut(){if(!open)return;open=false;$('mapbox').classList.remove('open');document.body.classList.remove('open');M.free(false);M.pick(null);M.fit(parts()[view][1]);if(location.hash==='#map')try{history.replaceState(null,'','#d'+D.d)}catch(e){}}
+$('close').onclick=shut;$('all').onclick=()=>step(-1);$('prev').onclick=()=>step(at-1);$('next').onclick=()=>step(at+1);
+$('zin').onclick=()=>M.map.zoomIn();$('zout').onclick=()=>M.map.zoomOut();$('big').onclick=()=>full();
+$('map').addEventListener('click',()=>{if(!open)full()});
+$('map').addEventListener('touchmove',e=>{if(!open&&e.touches.length>1){e.preventDefault();full()}},{passive:false});
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+addEventListener('hashchange',()=>{if(location.hash==='#map')return;if(open)return shut();const d=DAYS.find(d=>'#d'+d.d===location.hash);if(d&&d!==D){D=d;draw()}});
+function pictures(){$('big').hidden=true;$('views').innerHTML='';$('hold').style.height='auto';$('hold').innerHTML='<p class="drive">이 휴대폰에서는 지도가 안 떠요. 아래 순서에서 자세히를 눌러 주세요.</p>';$('list').querySelectorAll('[data-n]').forEach(b=>b.hidden=true)}
+draw();
+RealMap($('map'),ss=>{const i=list.indexOf(ss[0]);if(ss.length>1){if(!open)full();at=i;M.pick(ss[0]);M.fit([...new Set(ss.map(s=>s.n))]);now();return}full(i)})
+ .then(m=>{M=m;$('wait').remove();M.free(false);if(list.length)show()}).catch(e=>{console.warn(e);M=null;bad=true;pictures()});
+}</script></body></html>

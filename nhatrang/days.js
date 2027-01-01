@@ -1,0 +1,144 @@
+// 나트랑 여행 일정
+// 곳: [구글 지도 검색 이름(''이면 좌표로 찾기), 기사에게 보여줄 이름과 주소, 경도, 위도]
+const P={
+air:['Cam Ranh International Airport International Terminal','Ga Quốc tế, Sân bay Cam Ranh',109.21669,12.01049],
+icn:['인천국제공항 제1여객터미널','',null,null],
+siesta:['Seaesta Nha Trang Hotel','Seaesta Nha Trang Hotel, 116A Hồng Bàng',109.191197,12.239009],
+mist:['The Mist Boutique Hotel Dalat','The Mist Boutique Hotel, 59 Đặng Thái Thân',108.44854,11.92907],
+amiana:['Amiana Resort Cam Ranh','Amiana Resort Cam Ranh, Bãi Dài',109.19262,12.105397],
+chaomao:['Nhà hàng Chào Mào Nha Trang','Nhà hàng Chào Mào, 166 Mê Linh',109.1899046,12.2379578],
+dam:['Chợ Đầm Nha Trang','Chợ Đầm',109.1918164,12.2549514],
+phan:['Bánh Mì Phan Nha Trang','Bánh Mì Phan, 164 Bạch Đằng',109.1929638,12.2398409],
+cccp:['CCCP Coffee 22 Tô Hiến Thành Nha Trang','CCCP Coffee, 22 Tô Hiến Thành',109.1921561,12.2400149],
+thao:['Thảo Spa Nha Trang','Thảo Spa, Nguyễn Thiện Thuật',109.1932144,12.2412367],
+cheng:['Cheng An Dimsum Nha Trang','Cheng An Dimsum, 132 Bạch Đằng',109.1914884,12.2402462],
+croc:['','',109.1913723,12.239715],
+khoai:['Khoai lang lắc Chúc Chíp Nha Trang','Khoai lang lắc Chúc Chíp, 58 Võ Trứ',109.1895122,12.2429876],
+pho:['Phở Hạnh Phúc Nha Trang','Phở Hạnh Phúc, 19 Ngô Gia Tự',109.191114,12.2441179],
+cable:['Vinpearl Cable Car Station Nha Trang','Ga cáp treo Vinpearl, Trần Phú',109.21734,12.20288],
+vin:['VinWonders Nha Trang','VinWonders Nha Trang',109.24087,12.21704],
+greek:['Greek Souvlaki Nha Trang','Greek Souvlaki, 115 Nguyễn Thiện Thuật',109.1938344,12.2377955],
+ponagar:['Tháp Bà Ponagar Nha Trang','Tháp Bà Ponagar',109.19518,12.26539],
+baka:['Baka Hòn Chồng coffee Nha Trang','Baka Hòn Chồng Coffee, Danh thắng Hòn Chồng',109.2057999,12.2720778],
+tam:['Tam Spa Nha Trang 2','Tam Spa Nha Trang 2',109.1862717,12.2406225],
+oc:['Ốc Phủi Nha Trang','Ốc Phủi, 27 Mê Linh',109.1877126,12.2400488],
+fruit:['65b 과일 가게 Võ Trứ Nha Trang','65B Võ Trứ',109.1912493,12.2417255],
+antoi:['An Toi Nha Trang restaurant','',109.19164,12.2416163],
+oppane:['Oppane Đà Lạt','Oppane, Bùi Thị Xuân',108.439354,11.9447527],
+night:['Chợ đêm Đà Lạt','Chợ đêm Đà Lạt, Nguyễn Thị Minh Khai',108.437294,11.9414015],
+datanla:['Thác Datanla Đà Lạt','Khu du lịch Thác Datanla, Đèo Prenn',108.4496994,11.9034328],
+alpine:['Datanla New Alpine Coaster','Datanla New Alpine Coaster',108.4475479,11.9029655],
+clay:['Đường Hầm Đất Sét Đà Lạt','Khu du lịch Đường Hầm Điêu Khắc (Đất Sét), Hồ Tuyền Lâm',108.4115677,11.8825054],
+now1:['NOW Bistro & Coffee Đà Lạt','NOW Bistro & Coffee, 2 Huỳnh Thúc Kháng',108.4298389,11.9356085],
+crazy:['Crazy House Đà Lạt','Crazy House (Hằng Nga Villa), 3 Huỳnh Thúc Kháng',108.4306335,11.9348326],
+now2:['Now Home Now Restaurant Lý Tự Trọng Đà Lạt','Now Restaurant, 100/5 Lý Tự Trọng',108.4391785,11.9445095],
+station:['Ga Đà Lạt Dalat Railway Station','Ga Đà Lạt, 1 Quang Trung',108.4544678,11.941617],
+linh:['Chùa Linh Phước Đà Lạt','Chùa Linh Phước, 120 Tự Phước',108.4994125,11.9444723],
+nem:['','Nem nướng, Nguyễn Trãi',108.452974,11.9420798],
+go:['GO! Đà Lạt','GO! Đà Lạt, Quảng trường Lâm Viên',108.4446013,11.9381817],
+lan:['Lanspa Massage Đà Lạt','Lanspa, 127 Phan Bội Châu',108.4393768,11.943922],
+dune:['Đồi cát Nam Cương Ninh Thuận','Đồi cát Nam Cương, Tuấn Tú, An Hải',108.9971041,11.5087904],
+tom:['','',109.0138072,11.565013],
+beach:['Bãi Dài Cam Ranh beach','Bãi Dài, Cam Lâm',109.1945572,12.1049118],
+tracy:['Tracy Spa Cam Ranh','Tracy Spa, Cam Lâm',109.1594802,12.0571151],
+banhxeo:['','',109.1580589,12.056814],
+lotte:['Lotte Mart Gold Coast Nha Trang','Lotte Mart, Gold Coast, 1 Trần Hưng Đạo',109.1948614,12.2481451],
+haidi:['Haidilao Nha Trang Center','Haidilao, Nha Trang Center, 20 Trần Phú',109.195995,12.2480883],
+star:['Starbucks Nha Trang Center','Starbucks, Nha Trang Center, 20 Trần Phú',109.1960844,12.2476886],
+ocean:['Viện Hải dương học Nha Trang Oceanographic Museum','Viện Hải dương học, 1 Cầu Đá',109.21478,12.20725],};
+const LODGE=['siesta','mist','amiana'];
+const FAR={dune:14,beach:15,vin:15.2,cable:14.4,air:15};
+const AREA={nhatrang:[109.165,12.195,109.262,12.29],dalat:[108.402,11.874,108.512,11.962],phanrang:[108.965,11.495,109.03,11.585],baidai:[109.145,12.04,109.215,12.135],airport:[109.195,11.985,109.235,12.025]};
+const s=(h,t,d,k,x)=>({h,t,d,k,...x}),g=(c,w)=>({g:1,c,w});
+const SI='씨에스타 나트랑 호텔',MI='더 미스트 부티크 호텔',AM='아미아나 리조트';
+const m='#d6127e',b='#1769d2',o='#c75c00',p='#6b3fc0',e='#00796b',y='#8a5a00',r='#c62828',z='#8a979d';
+const DAYS=[
+{d:3,w:'일',t:'인천에서 나트랑으로',go:'한국 시각이에요',rows:[
+ s('오후 5:00쯤','집에서 출발','그 전에 짐 마무리, 아이 낮잠'),g(z,'공항으로'),
+ s('오후 7:00','인천공항 1터미널','사전입국신고 QR, 여권, 숙소 확인증 챙기기','icn'),g(m,'비행기 타고 5시간 20분'),
+ s('오후 9:50','제주항공 7C2303 출발','다음 날 새벽 1시 10분(현지 시각)에 도착. 기내에서 재우기')]},
+{d:4,w:'월',t:'나트랑 시내',go:'오늘부터 현지 시각, 한국보다 2시간 느려요',view:[['숙소 근처',[2,3,5,6,7,8,9,10,11]]],rain:'밖은 줄이고 숙소에서 쉬기',rows:[
+ s('오전 1:10','깜라인공항','국제선 도착','air',{no:'데리러 오는 차를 예약했는지 확인하기'}),g(m,'차로 50분쯤'),
+ s('새벽',SI,'','siesta',{no:'야놀자에는 오후 2시 30분으로 적혀 있어요. 새벽에 바로 방에 들어갈 수 있는지 확인하기'}),g(b),
+ s('오전 11:00','짜오마오','점심, 베트남 음식','chaomao'),g(o),
+ s('다음','담 시장','시장 구경','dam'),g(p),
+ s('다음',SI,'숙소에서 쉬기','siesta'),g(e),
+ s('다음','반미 판','반미 샌드위치','phan'),g(y),
+ s('다음','씨씨씨피 커피','카페','cccp'),g(r),
+ s('다음','타오 스파','마사지','thao'),g(m),
+ s('다음','청안 딤섬','딤섬','cheng'),g(b),
+ s('다음','악어집','쇼핑','croc'),g(o),
+ s('마지막',SI,'숙소에서 자기','siesta')]},
+{d:5,w:'화',t:'빈원더스',go:'섬에 있는 놀이공원에 가는 날',view:[['시내',[1,2,3]],['빈원더스',[4,5]]],rain:'빈원더스는 아쿠아리움부터, 실내 위주로. 케이블카가 서면 배로 가요',rows:[
+ s('출발',SI,'','siesta'),g(m),
+ s('다음','코아이 랑 락 축 칩','고구마튀김 간식','khoai'),g(b),
+ s('다음','포 한 푹','쌀국수','pho'),g(o),
+ s('다음','빈원더스 케이블카 타는 곳','여기서 섬으로 건너가요','cable',{m:'케이블카'}),g(p,'케이블카로'),
+ s('다음','빈원더스','저녁 8시까지, 아쿠아리움은 9시~7시. 키 140cm 이상 105만 동, 100~140cm 80만 동. 유모차가 있는지 물어보기','vin'),g(p,'케이블카로'),
+ s('다음','빈원더스 케이블카 타는 곳','섬에서 나오기','cable',{m:'케이블카'}),g(e),
+ s('마지막',SI,'숙소에서 자기','siesta')]},
+{d:6,w:'수',t:'포나가르 참탑과 혼총',go:'나트랑 북쪽에 갔다가 시내로',view:[['시내',[1,2,5,6,7,8,9]],['북쪽',[3,4]]],rain:'해양박물관에서 물고기 보기. 아침 6시~저녁 6시, 어른 4만 동',rainK:'ocean',rows:[
+ s('출발',SI,'','siesta'),g(m),
+ s('다음','그릭 수블라키','그리스 음식','greek'),g(b),
+ s('다음','포나가르 참탑','오래된 벽돌 탑. 저녁 6시까지. 어깨와 무릎을 가리는 옷','ponagar'),g(o),
+ s('다음','커피 바카 혼총','바다 보이는 카페. 혼총 곶 바로 옆','baka'),g(p),
+ s('다음','탐 스파 2호점','마사지','tam'),g(e),
+ s('다음','옥 푸이','조개와 해산물','oc'),g(y),
+ s('다음','65번 과일 가게','과일 사기','fruit'),g(r),
+ s('다음','씨씨씨피 커피','카페','cccp'),g(m),
+ s('마지막',SI,'<b class="meal">내일 달랏 가는 고갯길이 열렸는지 숙소나 기사에게 묻기</b>','siesta')]},
+{d:7,w:'목',t:'나트랑에서 달랏으로',go:'차로 3시간 반~5시간, 135km',view:[['나트랑',[1,2]],['달랏',[3,4,5,6]]],rain:'비가 많이 오면 고개를 넘지 않기. 판랑 쪽으로 돌아가면 시간이 두 배쯤 걸려서 아침 7시에 출발해요. 둘 다 위험하면 나트랑에서 하루 더 자기',rows:[
+ s('오전 9:00',SI,'짐 싸서 나가기','siesta'),g(m),
+ s('다음','안토이','베트남 음식. 달랏 가기 전에 먹기','antoi'),g(b,'차로 3시간 반~5시간'),
+ s('오후 5:00',MI,'달랏 숙소 도착<b class="meal">저녁 6시~새벽 5시는 고갯길 통행금지. 나트랑에서 늦어도 12시에는 출발하기</b>','mist',{no:'달랏 가는 차를 예약했는지 확인하기'}),g(o),
+ s('다음','오빠네','저녁','oppane'),g(p),
+ s('다음','달랏 야시장','아침저녁은 추우니 겉옷','night'),g(e),
+ s('마지막',MI,'숙소에서 자기','mist')]},
+{d:8,w:'금',t:'다딴라 폭포와 크레이지하우스',go:'달랏 남쪽에 갔다가 시내로',view:[['남쪽',[2,3,4]],['시내',[5,6,7]]],rain:'썰매가 서면 9일 린푹사와 바꾸기',rows:[
+ s('출발',MI,'','mist'),g(m),
+ s('오전 10:00','다딴라 폭포','오후 5시까지. 입장 8만 동, 아이 5만 동','datanla'),g(b),
+ s('다음','알파인코스터','레일 썰매. 3세, 키 90cm부터 어른과 함께','alpine'),g(o),
+ s('다음','진흙 조각 공원','점토로 만든 집과 조각이 있는 곳','clay'),g(p),
+ s('다음','나우','음식점','now1'),g(e),
+ s('다음','크레이지하우스','동화 속 집처럼 생긴 건물','crazy'),g(y),
+ s('다음','나우 레스토랑','음식점','now2'),g(r),
+ s('마지막',MI,'숙소에서 자기','mist')]},
+{d:9,w:'토',t:'달랏역과 린푹사',go:'달랏 시내와 동쪽',view:[['시내',[1,2,4,5,6,7]]],rows:[
+ s('출발',MI,'','mist'),g(m),
+ s('오전 9:00','달랏역','노란 옛날 기차역','station'),g(b),
+ s('오전 10:30','린푹사','도자기 조각으로 꾸민 절, 무료','linh'),g(o),
+ s('오전 11:30','넴 느엉 푸엉','점심, 숯불 고기 쌈','nem'),g(p),
+ s('다음','고! 달랏점','큰 마트에서 장보기','go'),g(e),
+ s('다음','란 스파','마사지','lan'),g(y),
+ s('다음','오빠네','저녁','oppane'),g(r),
+ s('마지막',MI,'숙소에서 자기','mist')]},
+{d:10,w:'일',t:'판랑사막 들러 깜란으로',go:'차를 두 번 오래 타는 날, 200km쯤',view:[['판랑',[2,3]]],rain:'모래언덕은 빼고 바로 숙소로',rows:[
+ s('오전 8:00',MI,'짐 싸서 출발','mist',{no:'하루 빌리는 차를 예약했는지 확인하기'}),g(m,'차로 2시간 반~3시간 반'),
+ s('오전 11:00','판랑사막','남끄엉 모래언덕','dune'),g(b),
+ s('오후 1:00','톰콩로','점심','tom'),g(o,'차로 1시간 반~2시간'),
+ s('오후 3:00',AM,'깜란 숙소 도착. 점심을 천천히 먹으면 3시 30분이 넘을 수 있어요','amiana')]},
+{d:11,w:'월',t:'바이자이 해변과 마사지',go:'멀리 안 가는 날',rain:'파도가 높으면 바다 대신 수영장이나 실내 놀이방',rows:[
+ s('출발',AM,'','amiana'),g(m),
+ s('다음','바이자이 해변','숙소 앞 바다, 모래놀이','beach'),g(b),
+ s('오후 3:30','트레이시 스파','마사지','tracy'),g(o),
+ s('오후 5:00','할머니 반쎄오','저녁, 반쎄오','banhxeo'),g(p),
+ s('마지막',AM,'숙소에서 자기','amiana')]},
+{d:12,w:'화',t:'나트랑 시내 나들이',go:'깜란에서 시내까지 차로 50분쯤',view:[['시내',[2,3,5]]],blank:'갈 곳은 정했고 시각은 아직 안 정했어요. 시내에 두 번 다녀오는 순서라, 한 번에 묶으면 차를 덜 타요.',rows:[
+ s('출발',AM,'','amiana'),g(m),
+ s('다음','롯데마트 골드코스트점','장보기','lotte'),g(b),
+ s('다음','하이디라오','훠궈','haidi'),g(o),
+ s('다음',AM,'숙소에서 쉬기','amiana'),g(p),
+ s('다음','스타벅스 나트랑센터점','카페','star'),g(e),
+ s('마지막',AM,'숙소에서 자기','amiana')]},
+{d:13,w:'수',t:'짐 싸고 밤에 공항으로',go:'밤 비행기라 낮에 푹 쉬기',blank:'늦은 체크아웃 시각은 아직 안 정했어요.',rows:[
+ s('오전',AM,'짐 싸기, 수영장, 낮잠. 병원과 약 영수증 모으기','amiana'),g(z,'가까운 곳으로'),
+ s('오후 7:00','저녁 먹기','',null,{no:'저녁 먹을 곳'}),g(m,'10시 30분쯤 공항으로'),
+ s('오후 11:00쯤','깜라인공항','국제선으로. 비행기는 14일 새벽 2시 10분','air')]},
+{d:14,w:'목',t:'인천 도착',go:'',rows:[
+ s('오전 2:10','이스타항공 ZE564 출발','깜라인공항, 현지 시각이에요. 13일 밤에 공항에 가 있어야 해요','air'),g(m,'비행기 타고 4시간 40분'),
+ s('오전 8:50','인천공항 1터미널 도착','한국 시각이에요. 항공권에서 도착 시각 확인하기(9시 10분일 수도 있어요)','icn'),g(z,'집으로'),
+ s('오후','집에서 쉬기','낮잠은 짧게, 일찍 자기')]}
+];
+// 이어진 두 곳 사이 길 이름. 13일은 저녁 자리를 건너뛰고 숙소에서 공항으로 잇는다.
+const LINE=D=>{const o=[];let a=null,c=null;for(const x of D.rows){if(x.g){c=x;continue}if(x.k&&P[x.k][2]!=null){if(a&&a!==x.k)o.push({key:a+'-'+x.k,c:c.c,g:c});a=x.k}}return o};
+if(typeof module!=='undefined')module.exports={P,pairs:[...new Set(DAYS.filter(D=>D.d!==3&&D.d!==14).flatMap(D=>LINE(D).map(l=>l.key)))]};
