@@ -3,7 +3,7 @@ const RealMap=(()=>{
 const pts=a=>{const o=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x/1e5,y/1e5])}return o};
 const ft=(type,coordinates,properties)=>({type:'Feature',properties,geometry:{type,coordinates}});
 const poly=(rs,p)=>ft('Polygon',rs.map(pts),p),line=(a,p)=>ft('LineString',pts(a),p),fc=f=>({type:'FeatureCollection',features:f});
-const cache={},load=n=>cache[n]||=fetch(`geo/${n}.json?v=ab8e406447`).then(r=>{if(!r.ok)throw Error(n);return r.json()}).catch(e=>{delete cache[n];throw e});
+const cache={},load=n=>cache[n]||=fetch(`geo/${n}.json?v=0e35fffbe0`).then(r=>{if(!r.ok)throw Error(n);return r.json()}).catch(e=>{delete cache[n];throw e});
 const FONT=['Apple SD Gothic Neo','Noto Sans KR','sans-serif'];
 const KIND=['#d9660b','#a0622d','#1e8449','#6a4fb3','#c0457d','#d63031','#2471c8','#5d6d7e','#6b7780'];
 const K=k=>['==',['get','k'],k];
@@ -61,10 +61,12 @@ function feats(o){const f=[];
  (o.place||[]).forEach(a=>f.push(ft('Point',[a[3]/1e5,a[4]/1e5],{k:'place',n:a[0],c:a[1]})));
  return f}
 function icon(c){const s=48,v=Object.assign(document.createElement('canvas'),{width:s,height:s}),g=v.getContext('2d');g.fillStyle='#fff';g.arc(24,24,22,0,7);g.fill();g.beginPath();g.fillStyle=c;g.arc(24,24,16,0,7);g.fill();return g.getImageData(0,0,s,s)}
-return async function(box,onPin){
- const [wide,routes]=await Promise.all([load('wide'),load('routes')]);
+// 한국(3일, 14일)과 베트남은 넓은 지도 파일과 움직일 수 있는 범위가 다르다
+const LAND={vn:{f:'wide',c:[108.85,12],b:[[108.2,11.3],[109.45,12.5]]},kr:{f:'wide-kr',c:[126.6,37.56],b:[[126.3,37.35],[126.95,37.76]]}},land=l=>l.length&&l[0].at[1]>30?'kr':'vn';
+return async function(box,onPin,first){
+ let here=land(first);const [wide,routes]=await Promise.all([load(LAND[here].f),load('routes')]);
  const map=new maplibregl.Map({container:box,style:{version:8,sources:{wide:{type:'geojson',data:fc(feats(wide)),maxzoom:13,tolerance:.5},area:{type:'geojson',data:fc([]),maxzoom:16},route:{type:'geojson',data:fc([]),maxzoom:15}},layers:layers()},
-  center:[108.85,12],zoom:8,minZoom:7.2,maxZoom:18.5,maxBounds:[[108.2,11.3],[109.45,12.5]],attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,fadeDuration:120,localIdeographFontFamily:FONT.join(',')});
+  center:LAND[here].c,zoom:9,minZoom:7.2,maxZoom:18.5,maxBounds:LAND[here].b,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,fadeDuration:120,localIdeographFontFamily:FONT.join(',')});
  map.touchZoomRotate.disableRotation();map.keyboard.disableRotation?.();
  KIND.forEach((c,i)=>map.addImage('k'+i,icon(c),{pixelRatio:1.5}));
  const layer=document.createElement('div');layer.className='pins';box.appendChild(layer);
@@ -92,7 +94,9 @@ return async function(box,onPin){
  const free=map.on('error',()=>{});
  return {map,
   async day(list,lines){ // list: [{n,t,at}], lines: [{key,c,dash}]
-   const me=++seq;stops=list;sel=null;pins();
+   const me=++seq;stops=list;sel=null;
+   const to=land(list);if(to!==here){here=to;map.setMaxBounds(null);map.jumpTo({center:LAND[to].c,zoom:9});map.setMaxBounds(LAND[to].b);map.getSource('wide').setData(fc([]));map.getSource('area').setData(fc([]));load(LAND[to].f).then(o=>{if(here===to)map.getSource('wide').setData(fc(feats(o)))}).catch(e=>console.warn(e))}
+   pins();
    map.getSource('route').setData(fc(lines.filter(l=>routes[l.key]).map(l=>line(routes[l.key],{c:l.c,dash:l.dash?1:0}))));
    const need=Object.keys(AREA).filter(k=>list.some(s=>{const b=AREA[k];return s.at[0]>b[0]&&s.at[0]<b[2]&&s.at[1]>b[1]&&s.at[1]<b[3]}));
    const o=await Promise.all(need.map(k=>load(k).catch(()=>null)));

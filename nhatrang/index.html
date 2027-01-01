@@ -86,15 +86,15 @@ html{scroll-padding-top:118px}
 <button type="button" id="big">지도 크게 보기</button>
 <h2>가는 순서</h2><ol id="list"></ol><div id="rain"></div>
 <footer>화면을 옆으로 밀면 앞뒤 날짜로 넘어가요. 지도 위에서는 안 넘어가요.<br>일정은 야놀자(NOL) 여행 계획을 따랐어요. 노란 칸은 아직 안 정했거나 확인할 것이고, “다음”이라고 적힌 곳은 순서만 정하고 시각은 안 정한 곳이에요.<br>“자세히”는 구글 지도의 장소 화면, “길찾기”는 지금 있는 곳에서 가는 길을 열어요. 카드의 베트남어 이름은 기사에게 보여 주면 돼요.<br>가까운 거리의 이동 시간은 어림이에요. 요금과 여는 시간은 가기 전에 한 번 더 확인해요.<br>급할 때: 경찰 113, 구급 115</footer></div>
-<script src="days.js?v=bc1b57b984"></script><script src="legs.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script><script src="map.js"></script>
+<script src="days.js?v=a044d0cd43"></script><script src="legs.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script><script src="map.js?v=0273e60120"></script>
 <script>{
 const $=i=>document.getElementById(i),G='https://www.google.com/maps/';
 const url=k=>G+'search/?api=1&query='+encodeURIComponent(P[k][0]||P[k][3]+','+P[k][2])+(ID[k]?'&query_place_id='+ID[k]:''),dir=k=>G+'dir/?api=1&destination='+(ID[k]&&P[k][0]?encodeURIComponent(P[k][0])+'&destination_place_id='+ID[k]:P[k][3]+','+P[k][2]);
 const ext=(u,t,c='')=>`<a href="${u}" target="_blank" rel="noopener"${c&&` class="${c}"`}>${t}</a>`;
 const now0=new Date(),today=now0.getFullYear()===2027&&now0.getMonth()===0?now0.getDate():0;
 let D=DAYS.find(d=>'#d'+d.d===location.hash)||DAYS.find(d=>d.d===today)||DAYS[0],view=0,M=null,open=false,at=-1,list=[],bad=false;
-const pos=x=>x.k&&P[x.k][2]!=null?[P[x.k][2],P[x.k][3]]:null,has=x=>!!pos(x);
+const pos=x=>x.k&&P[x.k][2]!=null?[P[x.k][2],P[x.k][3]]:null,has=x=>!!pos(x)&&(D.d!==14||KR(x.k));
 const face=x=>`<span class="h"><span class="n">${x.n}</span>${x.h}${x.stay?`<span class="tag">${HOUSE}숙소</span>`:''}</span><strong>${x.t}</strong><span class="d">${x.d}</span>${x.k&&P[x.k][1]?`<span class="vn" lang="vi">${P[x.k][1]}</span>`:''}${x.memo?`<span class="memo"><b>메모</b>${x.memo.map(t=>`<span>${t}</span>`).join('')}</span>`:''}${x.no?`<span class="no">${/[요기]$/.test(x.no)?x.no:x.no+': 아직 안 정함'}</span>`:''}`;
 function draw(){
  let no=0;D.rows.forEach(x=>{if(!x.g){x.n=++no;x.stay=LODGE.includes(x.k)}});const line=LINE(D);line.forEach(l=>{if(!l.g.w)l.g.w=LEG[l.key]||''});
@@ -102,7 +102,7 @@ function draw(){
  $('nav').innerHTML=DAYS.map(d=>`<button type="button" id="b${d.d}" aria-pressed="${d===D}" aria-label="1월 ${d.d}일 ${d.w}요일">${d.d}<small>${d.w}</small></button>`).join('');
  DAYS.forEach(d=>$('b'+d.d).onclick=()=>{D=d;draw();scrollTo(0,0)});
  $('top').innerHTML=`<h1>1월 ${D.d}일 ${D.w}요일<br>${D.t}</h1><p class="drive">${D.go}</p>${D.blank?`<p class="blank">${D.blank}</p>`:''}`;
- const map=D.d!==3&&D.d!==14&&list.length>0;
+ const map=list.length>0;
  $('list').innerHTML=D.rows.map(x=>x.g?`<li class="g" style="--c:${x.c}">${x.w}</li>`:`<li class="s${x.stay?' stay':''}">${face(x)}${x.k||has(x)?`<div class="act">${map&&has(x)?`<button type="button" data-n="${x.n}">지도</button>`:''}${x.k?ext(url(x.k),'자세히'):''}${x.k&&has(x)?ext(dir(x.k),'길찾기','dir'):''}</div>`:''}</li>`).join('');
  $('rain').innerHTML=D.rain?`<div class="rain"><b>비 오면</b>${D.rain}${D.rainK?ext(url(D.rainK),'해양박물관 자세히'):''}</div>`:'';
  $('list').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>full(list.findIndex(s=>String(s.n)===b.dataset.n)));
@@ -132,6 +132,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 addEventListener('hashchange',()=>{if(location.hash==='#map')return;if(open)return shut();const d=DAYS.find(d=>'#d'+d.d===location.hash);if(d&&d!==D){D=d;draw()}});
 function pictures(){$('big').hidden=true;$('views').innerHTML='';$('hold').style.height='auto';$('hold').innerHTML='<p class="drive">이 휴대폰에서는 지도가 안 떠요. 아래 순서에서 자세히를 눌러 주세요.</p>';$('list').querySelectorAll('[data-n]').forEach(b=>b.hidden=true)}
 draw();
-RealMap($('map'),ss=>{const i=list.indexOf(ss[0]);if(ss.length>1){if(!open)full();at=i;M.pick(ss[0]);M.fit([...new Set(ss.map(s=>s.n))]);now();return}full(i)})
+RealMap($('map'),ss=>{const i=list.indexOf(ss[0]);if(ss.length>1){if(!open)full();at=i;M.pick(ss[0]);M.fit([...new Set(ss.map(s=>s.n))]);now();return}full(i)},list)
  .then(m=>{M=m;$('wait').remove();M.free(false);if(list.length)show()}).catch(e=>{console.warn(e);M=null;bad=true;pictures()});
 }</script></body></html>

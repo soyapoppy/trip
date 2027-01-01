@@ -2,7 +2,11 @@
 // 곳: [구글 지도 검색 이름(''이면 좌표로 찾기), 기사에게 보여줄 이름과 주소, 경도, 위도]
 const P={
 air:['Cam Ranh International Airport International Terminal','Ga Quốc tế, Sân bay Cam Ranh',109.21669,12.01049],
-icn:['인천국제공항 제1여객터미널','',null,null],
+icn:['인천국제공항 제1여객터미널','',126.45109,37.449],
+start:['','',126.77036,37.67526],
+dep:['인천국제공항 3층 출국장(T1)','',126.45198,37.44904],
+park:['인천국제공항 제1여객터미널 장기주차장','',126.45643,37.44632],
+sh:['','',126.45361,37.44912],
 siesta:['Seaesta Nha Trang Hotel','Seaesta Nha Trang Hotel, 116A Hồng Bàng',109.191197,12.239009],
 mist:['The Mist Boutique Hotel Dalat','The Mist Boutique Hotel, 59 Đặng Thái Thân',108.44854,11.92907],
 amiana:['Amiana Resort Cam Ranh','Amiana Resort Cam Ranh, Bãi Dài',109.19262,12.105397],
@@ -50,16 +54,17 @@ ocean:['Viện Hải dương học Nha Trang Oceanographic Museum','Viện Hải
 const ID={air:'ChIJq1j6eACNcDERAH8J7YWR0As',icn:'ChIJh4x4cb2CezURo2WUqBhNTWw',siesta:'ChIJjybAEb9ncDERuLvDfrQL2Cw',mist:'ChIJWYnhFgATcTERE5vdi0JcY8A',amiana:'ChIJH_NiCRqLcDERAi21JkBYOOk',chaomao:'ChIJxxiioGtncDERslE2Oczw5uw',dam:'ChIJjz9TQYZncDERdYcVnKtZn-c',phan:'ChIJUS2RKKdncDERX-2xeRMHUZ8',cccp:'ChIJx5EjOw5ncDERCXpVpE-lRSI',thao:'ChIJNz_sPgBncDERosqFiMJVSA4',cheng:'ChIJz9YkajtncDERLyGMGZXvox0',croc:'ChIJ_TS9GFBncDERLGttdPhdzjM',khoai:'ChIJCe24TflncDER4Ki8nCW0OOA',pho:'ChIJUX-XtvVncDERXAWETpiZaXc',cable:'ChIJswMWIrNncDERZHIHrj50JNs',vin:'ChIJUXQmxMdncDERI-V3_g5la4I',greek:'ChIJ8zgM1pddcDER93n4u2PSQYk',ponagar:'ChIJUfK4YYxncDERfB2v8ZdvXxE',baka:'ChIJdRJ6COxncDERX63UbbXDBVY',tam:'ChIJo2syGKNdcDERV1XIaeuIeuY',oc:'ChIJP03SNQBdcDERTCESRYQ3RV0',fruit:'ChIJYeMQNgBncDERv2ogM_RTWdo',antoi:'ChIJh4Bjsw1ncDER3mheVtJlHtA',oppane:'ChIJc90Ab-MTcTER3png3a51y3Q',night:'ChIJw-dBTv8TcTERPCSnIa35zyE',datanla:'ChIJQTO5pKEUcTERZcAVKbeOzvg',alpine:'ChIJGfKs98sVcTERzrIK0qsPCrE',clay:'ChIJv2dGwzhrcTERWbixSfB_mD0',now1:'ChIJgQm2DZITcTERG_Wjc2z1bi4',crazy:'ChIJpTjuGjMTcTERhjx317psdj8',now2:'ChIJbW1Op6cTcTER1i-ZlxZ1TTs',station:'ChIJjQ3XIBkTcTER3YL5ffLfru4',linh:'ChIJ24TIxRsTcTERG9_-OgIyiSA',nem:'ChIJcSDYvC0TcTERpWEGjcxU90o',go:'ChIJk3UczCQTcTERcJfKPiLN-fU',lan:'ChIJL2qLq5ATcTEReFO7TAsW17g',dune:'ChIJB7lErgfOcDERalvOQ5LnDSo',tom:'ChIJDSIRd5vPcDERocryxKNvHkM',beach:'ChIJnwSzxLaKcDER1MG6i2F8-dE',tracy:'ChIJkYxzFTr1cDERMwo34EgTjKM',banhxeo:'ChIJZ8OtZg_1cDERQ-qbZsPFwus',lotte:'ChIJG4gauzFncDERZWbWVLZUXa4',haidi:'ChIJGZ13avRncDERzSdWGav9sd0',star:'ChIJr11ybVVncDERkLTiL9LxxCY',ocean:'ChIJ____YjZncDERGNP0e4TWvWw'};
 const LODGE=['siesta','mist','amiana'];
 const FAR={dune:14,beach:15,vin:15.2,cable:14.4,air:15};
-const AREA={nhatrang:[109.165,12.195,109.262,12.29],dalat:[108.402,11.874,108.512,11.962],phanrang:[108.965,11.495,109.03,11.585],baidai:[109.145,12.04,109.215,12.135],airport:[109.195,11.985,109.235,12.025]};
+const AREA={nhatrang:[109.165,12.195,109.262,12.29],dalat:[108.402,11.874,108.512,11.962],phanrang:[108.965,11.495,109.03,11.585],baidai:[109.145,12.04,109.215,12.135],airport:[109.195,11.985,109.235,12.025],incheon:[126.425,37.43,126.475,37.465],goyang:[126.755,37.66,126.785,37.69]};
 const s=(h,t,d,k,x)=>({h,t,d,k,...x}),g=(c,w)=>({g:1,c,w});
 const SI='씨에스타 나트랑 호텔',MI='더 미스트 부티크 호텔',AM='아미아나 리조트';
 const m='#d6127e',b='#1769d2',o='#c75c00',p='#6b3fc0',e='#00796b',y='#8a5a00',r='#c62828',z='#8a979d';
 const DAYS=[
-{d:3,w:'일',t:'인천에서 나트랑으로',go:'한국 시각이에요',rows:[
- s('오후 5:00','집에서 출발','그 전에 짐 마무리. 여권, 숙소 확인증 챙기기',null,{memo:['입고 가기: 반팔 위에 긴팔 티, 지퍼 겉옷, 긴바지, 양말, 운동화. 달랏에서 다시 입어요','슬리퍼는 가방에, 보조배터리는 기내 가방에']}),g(z,'차로 1시간쯤'),
- s('오후 6:00쯤','인천공항 1터미널 3층 출발층','가족과 짐 먼저 내리기','icn'),g(z,'운전자만 주차하러'),
- s('오후 6:10쯤','장기주차장','운전자만 차를 대고 셔틀버스로 1터미널에 돌아오기<b class="meal">주차 구역 번호를 사진으로 찍어두기</b>',null,{memo:['패딩은 차에 두고, 셔틀 탈 때는 바람막이 입기'],no:'장기주차장을 예약했는지 확인하기'}),g(z,'셔틀버스로'),
- s('오후 6:45쯤','인천공항 1터미널','만나서 같이 체크인. 사전입국신고 QR, 여권 꺼내두기','icn'),g(m,'비행기 타고 5시간 20분'),
+{d:3,w:'일',t:'인천에서 나트랑으로',go:'한국 시각이에요',view:[['공항',[2,3,4,5]]],rows:[
+ s('오후 5:00','출발','강선로 142에서. 그 전에 짐 마무리. 여권, 숙소 확인증 챙기기','start',{memo:['입고 가기: 반팔 위에 긴팔 티, 지퍼 겉옷, 긴바지, 양말, 운동화. 달랏에서 다시 입어요','슬리퍼는 가방에, 보조배터리는 기내 가방에','운전자는 압축 패딩조끼와 핫팩도 챙기기']}),g(z,'차로 1시간쯤'),
+ s('오후 6:00쯤','인천공항 1터미널 3층 출발층','가족과 짐 먼저 내리기','dep',{m:'3층 출발층'}),g(z,'운전자만 주차하러'),
+ s('오후 6:10쯤','장기주차장','운전자만 차를 대고 셔틀버스 타기. 동쪽과 서쪽, 예약주차장 P5가 따로 있어서 실제로 대는 곳은 다를 수 있어요<b class="meal">주차 구역 번호를 사진으로 찍어두기</b>','park',{memo:['패딩은 차에 두고, 압축 패딩조끼에 바람막이 입기','밖에서 셔틀 기다릴 때 핫팩 쓰기'],no:'장기주차장을 예약했는지 확인하기'}),g(z,'셔틀버스로. 8~16분마다 와요'),
+ s('오후 6:40쯤','셔틀버스 내리는 곳','1터미널 1층 3번 출입구 길 건너. 13번 출입구 쪽에도 서요. 내려서 3층으로 올라가기','sh',{m:'셔틀버스'}),g(z,'걸어서 3층 출발층으로'),
+ s('오후 6:45쯤','인천공항 1터미널','만나서 같이 체크인. 사전입국신고 QR, 여권 꺼내두기','icn',{m:'체크인'}),g(m,'비행기 타고 5시간 20분'),
  s('오후 9:50','제주항공 7C2303 출발','다음 날 새벽 1시 10분(현지 시각)에 도착. 기내에서 재우기')]},
 {d:4,w:'월',t:'나트랑 시내',go:'오늘부터 현지 시각, 한국보다 2시간 느려요',view:[['숙소 근처',[2,3,5,6,7,8,9,10,11]]],rain:'밖은 줄이고 숙소에서 쉬기',rows:[
  s('오전 1:10','깜라인공항','국제선 도착','air',{memo:['아이는 차 앞자리에 앉으면 안 돼요. 뒷자리에 타기'],no:'호텔까지 가는 차를 예약했는지 확인하기'}),g(m,'차로 50분쯤'),
@@ -138,11 +143,13 @@ const DAYS=[
  s('오전',AM,'짐 싸기, 수영장, 쉬기. 병원과 약 영수증 모으기','amiana'),g(z,'가까운 곳으로'),
  s('오후 7:00','저녁 먹기','',null,{no:'저녁 먹을 곳'}),g(m,'10시 30분쯤 공항으로'),
  s('오후 11:00쯤','깜라인공항','국제선으로. 비행기는 14일 새벽 2시 10분','air')]},
-{d:14,w:'목',t:'인천 도착',go:'',rows:[
+{d:14,w:'목',t:'인천 도착',go:'',view:[['공항',[2,3]]],rows:[
  s('오전 2:10','이스타항공 ZE564 출발','깜라인공항, 현지 시각이에요. 13일 밤에 공항에 가 있어야 해요','air'),g(m,'비행기 타고 4시간 40분'),
- s('오전 8:50','인천공항 1터미널 도착','한국 시각이에요. 항공권에서 도착 시각 확인하기(9시 10분일 수도 있어요)','icn'),g(z,'집으로'),
- s('오후','집에서 쉬기','낮잠은 짧게, 일찍 자기')]}
+ s('오전 8:50','인천공항 1터미널 도착','한국 시각이에요. 항공권에서 도착 시각 확인하기(9시 10분일 수도 있어요)','icn',{m:'1터미널'}),g(z,'운전자만 셔틀버스로 차 가지러'),
+ s('다음','장기주차장','셔틀버스는 1층 3번이나 13번 출입구 길 건너에서 타요','park',{memo:['3일에 찍어둔 주차 구역 번호 사진 보기']}),g(z,'가족과 짐 태우고 차로 1시간쯤'),
+ s('오후','도착해서 쉬기','강선로 142. 낮잠은 짧게, 일찍 자기','start',{m:'도착'})]}
 ];
 // 이어진 두 곳 사이 길 이름. 13일은 저녁 자리를 건너뛰고 숙소에서 공항으로 잇는다.
-const LINE=D=>{const o=[];let a=null,c=null;for(const x of D.rows){if(x.g){c=x;continue}if(x.k&&P[x.k][2]!=null){if(a&&a!==x.k)o.push({key:a+'-'+x.k,c:c.c,g:c});a=x.k}}return o};
+const KR=k=>P[k][3]>30;
+const LINE=D=>{const o=[];let a=null,c=null;for(const x of D.rows){if(x.g){c=x;continue}if(x.k&&P[x.k][2]!=null){if(a&&a!==x.k&&KR(a)===KR(x.k))o.push({key:a+'-'+x.k,c:c.c,g:c});a=x.k}}return o};
 if(typeof module!=='undefined')module.exports={P,pairs:[...new Set(DAYS.filter(D=>D.d!==3&&D.d!==14).flatMap(D=>LINE(D).map(l=>l.key)))]};
