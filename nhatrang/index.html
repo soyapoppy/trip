@@ -66,6 +66,7 @@ footer{padding:22px 16px 40px;color:var(--sub);font-size:17px}footer a{color:inh
 [hidden]{display:none!important}
 html{scroll-padding-top:118px}
 .vn{display:block;margin-top:6px;font-size:18px;font-weight:700;word-break:normal;overflow-wrap:anywhere}
+.memo{display:block;margin-top:10px;padding:8px 12px;border-radius:10px;background:light-dark(#e6f2f6,#17394a);font-size:18px;line-height:1.45}.memo b{display:block}.memo span{display:block;padding-left:.8em;text-indent:-.8em;margin-top:3px}.memo span::before{content:'· '}
 .no{display:block;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--ask);font-weight:700;font-size:19px}
 .blank{background:var(--ask);margin:0 16px 14px;padding:12px 14px;border-radius:12px;font-weight:700}
 .rain{margin:18px 16px 0;padding:12px 14px;border-radius:14px;background:var(--sea)}.rain b{display:block;font-size:22px}
@@ -84,7 +85,7 @@ html{scroll-padding-top:118px}
 <button type="button" id="big">지도 크게 보기</button>
 <h2>가는 순서</h2><ol id="list"></ol><div id="rain"></div>
 <footer>일정은 야놀자(NOL) 여행 계획을 따랐어요. 노란 칸은 아직 안 정했거나 확인할 것이고, “다음”이라고 적힌 곳은 순서만 정하고 시각은 안 정한 곳이에요.<br>“자세히”는 구글 지도의 장소 화면, “길찾기”는 지금 있는 곳에서 가는 길을 열어요. 카드의 베트남어 이름은 기사에게 보여 주면 돼요.<br>가까운 거리의 이동 시간은 어림이에요. 요금과 여는 시간은 가기 전에 한 번 더 확인해요.<br>급할 때: 경찰 113, 구급 115</footer></div>
-<script src="days.js?v=81dd04cc46"></script><script src="legs.js"></script>
+<script src="days.js?v=bc1b57b984"></script><script src="legs.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script><script src="map.js"></script>
 <script>{
 const $=i=>document.getElementById(i),G='https://www.google.com/maps/';
@@ -93,7 +94,7 @@ const ext=(u,t,c='')=>`<a href="${u}" target="_blank" rel="noopener"${c&&` class
 const now0=new Date(),today=now0.getFullYear()===2027&&now0.getMonth()===0?now0.getDate():0;
 let D=DAYS.find(d=>'#d'+d.d===location.hash)||DAYS.find(d=>d.d===today)||DAYS[0],view=0,M=null,open=false,at=-1,list=[],bad=false;
 const pos=x=>x.k&&P[x.k][2]!=null?[P[x.k][2],P[x.k][3]]:null,has=x=>!!pos(x);
-const face=x=>`<span class="h"><span class="n">${x.n}</span>${x.h}${x.stay?`<span class="tag">${HOUSE}숙소</span>`:''}</span><strong>${x.t}</strong><span class="d">${x.d}</span>${x.k&&P[x.k][1]?`<span class="vn" lang="vi">${P[x.k][1]}</span>`:''}${x.no?`<span class="no">${/[요기]$/.test(x.no)?x.no:x.no+': 아직 안 정함'}</span>`:''}`;
+const face=x=>`<span class="h"><span class="n">${x.n}</span>${x.h}${x.stay?`<span class="tag">${HOUSE}숙소</span>`:''}</span><strong>${x.t}</strong><span class="d">${x.d}</span>${x.k&&P[x.k][1]?`<span class="vn" lang="vi">${P[x.k][1]}</span>`:''}${x.memo?`<span class="memo"><b>메모</b>${x.memo.map(t=>`<span>${t}</span>`).join('')}</span>`:''}${x.no?`<span class="no">${/[요기]$/.test(x.no)?x.no:x.no+': 아직 안 정함'}</span>`:''}`;
 function draw(){
  let no=0;D.rows.forEach(x=>{if(!x.g){x.n=++no;x.stay=LODGE.includes(x.k)}});const line=LINE(D);line.forEach(l=>{if(!l.g.w)l.g.w=LEG[l.key]||''});
  list=D.rows.filter(has).map(x=>({n:x.n,t:x.m||x.t,at:pos(x),stay:!!x.stay,x}));at=-1;view=0;
