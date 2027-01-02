@@ -3,7 +3,7 @@ const RealMap=(()=>{
 const pts=a=>{const o=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x/1e5,y/1e5])}return o};
 const ft=(type,coordinates,properties)=>({type:'Feature',properties,geometry:{type,coordinates}});
 const poly=(rs,p)=>ft('Polygon',rs.map(pts),p),line=(a,p)=>ft('LineString',pts(a),p),fc=f=>({type:'FeatureCollection',features:f});
-const cache={},load=n=>cache[n]||=fetch(`geo/${n}.json?v=55417367e4`).then(r=>{if(!r.ok)throw Error(n);return r.json()}).catch(e=>{delete cache[n];throw e});
+const cache={},load=n=>cache[n]||=fetch(`geo/${n}.json?v=eb4cd2ea89`).then(r=>{if(!r.ok)throw Error(n);return r.json()}).catch(e=>{delete cache[n];throw e});
 const FONT=['Apple SD Gothic Neo','Noto Sans KR','sans-serif'];
 const KIND=['#d9660b','#a0622d','#1e8449','#6a4fb3','#c0457d','#d63031','#2471c8','#5d6d7e','#6b7780'];
 const K=k=>['==',['get','k'],k];
